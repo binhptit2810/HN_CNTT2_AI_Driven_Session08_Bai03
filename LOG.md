@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 6/7 mục đạt. (Chưa đạt: tiêu chí 7 "ra đúng các việc của Hà" chưa nêu cụ thể số việc; mới có 6/7 loại trường hợp biên, thiếu khoảng trắng thừa).
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Sửa trực tiếp `docs/specs/task-search-filter.md` sau khi đối chiếu với `requester-notes.md`, `LOG.md` mục 2 và đếm tay trên `data/tasks.json`: (1) sửa tiêu chí lọc theo người phụ trách `assignee_id=3` từ "ra đúng các việc của Hà" thành cụ thể "việc #1, #5"; (2) sửa tiêu chí khoảng hạn (`due_from=2026-12-10&due_to=2026-12-14` → `#2, #3, #5`; `due_to=2026-12-31` → `#1, #2, #3, #5, #6`) và mục "Cách tìm và lọc đã chốt" để lọc theo hạn bỏ việc chưa đặt hạn (#4, `due_date` là `null`) theo đúng lời chị Linh, bổ sung tiêu chí một đầu `due_from=2026-12-14` (`#3, #6`) và kết hợp `assignee_id=1` với khoảng hạn (`[]`); (3) sửa tiêu chí tham số lạ (`assignee=3`) và mục "Cách tìm và lọc đã chốt" từ bỏ qua (200) thành báo lỗi HTTP 400 `INVALID_QUERY` theo đúng lời Hà; (4) bổ sung tiêu chí khoảng trắng thừa ở đầu, cuối và giữa hai chữ (`q=%20%20đăng%20%20%20nhập%20%20` → `#1, #5`), ô tìm chỉ gồm khoảng trắng (`q=%20%20%20` → đủ sáu việc), tiêu chí chỉ tìm trong tên việc không tìm theo tên người phụ trách (`q=Linh` → `[]`) và bổ sung quy tắc gom/bỏ khoảng trắng thừa trong mục "Cách tìm và lọc đã chốt" để đủ 7/7 loại trường hợp biên; (5) sửa các chỗ ghi sai nguồn trong mục "Cách tìm và lọc đã chốt" (tách "đổi đ thành d" là đề xuất của agent Nam đồng ý khỏi lời Hà; sửa nguồn lọc theo hạn thành lời chị Linh; sửa nguồn tham số lạ thành lời Hà; ghi rõ 5 tham số hỗ trợ và cập nhật trạng thái spec thành đã duyệt).
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt. (Đủ 7/7 loại trường hợp biên, 23 tiêu chí đều đạt).
 
 ## 4. Lập plan
 
